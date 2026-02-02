@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Transaksi - Rawat Inap Naisha</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style_koneksi.css') }}">
+</head>
+<body>
+  <div class="pertama1">
+      <h2>Tambah Transaksi Rawat Inap 🏥</h2>
+      <form method="post" action="/tambahtransaksi">
+        <label>Id Transaksi</label>
+        <input type="text" name="id_transaksi_naisha" readonly>
+        <label>Id Rawat</label>
+        <input type="text" name="id_rawat_naisha" required>
+        <label>Id Pasien</label>
+        <input type="text" name="id_pasien_naisha" required>
+        <label>Nama Pasien</label>
+        <input type="text" name="nama_pasien_naisha" required>
+        <label>Id Kamar</label>
+        <input type="text" name="id_kamar_naisha" required>
+        <label>Harga</label>
+        <input type="number" name="harga_naisha" required>
+        <label>Tanggal Masuk</label>
+        <input type="date" name="tgl_masuk_naisha" required>
+        <label>Tanggal Keluar</label>
+        <input type="date" name="tgl_keluar_naisha" required>
+        <label>Total Biaya</label>
+        <input type="number" name="total_biaya_naisha" required>
+        <label>Status Pembayaran</label>
+        <select name="status_pembayaran_naisha" required>
+            <option value="Terbayar">Terbayar</option>
+            <option value="Belum Terbayar">Belum Terbayar</option>
+        </select>
+        <label>Tanggal</label>
+        <input type="date" name="tgl_naisha" required>
+        <button type="submit">Simpan</button>
+        <a class="back" href="{{ url_for('transaksi') }}">Kembali</a>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

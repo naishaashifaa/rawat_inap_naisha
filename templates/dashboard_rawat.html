@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Rawat Inap Naisha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_koneksi.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Home</a>
+        <a href="{{ url_for('transaksi') }}" class="{% if request.endpoint == 'transaksi' %}active{% endif %}">Transaksi</a>
+        <a href="{{ url_for('pasien') }}" class="{% if request.endpoint == 'pasien' %}active{% endif %}">Pasien</a>
+    </div>
+        <div class="home-container">
+        <h1>Selamat Datang !</h1>
+        <p class="subtitle">Sistem ini akan membantu anda melihat data rawat inap.</p><br>
+
+        <p class="subtitle">Silakan pilih menu di bawah untuk melihat data rawat inap ⬇️</p>
+        <div class="menu-grid">
+            <a href="{{ url_for('transaksi') }}" class="menu-card">
+                <h2>🏥 Data Transaksi</h2>
+                <p>Silahkan buka untuk melihat data transaksi rawat inap.</p>
+            </a>
+            <a href="{{ url_for('pasien') }}" class="menu-card">
+                <h2>👩🏻‍⚕️ Data Pasien</h2>
+                <p>Silahkan buka untuk melihat data pasien rawat inap.</p>
+            </a>
+    </div>

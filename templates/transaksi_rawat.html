@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Transaksi Rawat Inap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_koneksi.css') }}">
+</head>
+
+<body>
+    <div class="pertama">
+        <h2>Data Transaksi Rawat Inap 🏥</h2>
+        <div class="btn">
+            <button><a href="/cetak_transaksi" target="_blank">Cetak PDF</a></button>
+        </div>
+        <table class="table">
+            <tr>
+                <th>ID Transaksi</th>
+                <th>ID Rawat</th>
+                <th>ID Pasien</th>
+                <th>Nama Pasien</th>
+                <th>ID Kamar</th>
+                <th>Harga</th>
+                <th>Tgl Masuk</th>
+                <th>Tgl Keluar</th>
+                <th>Total Biaya</th>
+                <th>Status Pembayaran</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+            </tr>
+            {% for t in transaksi %}
+            <tr>
+                <td>{{ t.id_transaksi_naisha }}</td>
+                <td>{{ t.id_rawat_naisha }}</td>
+                <td>{{ t.id_pasien_naisha }}</td>
+                <td>{{ t.nama_pasien_naisha }}</td>
+                <td>{{ t.id_kamar_naisha }}</td>
+                <td>{{ t.harga_naisha }}</td>
+                <td>{{ t.tgl_masuk_naisha }}</td>
+                <td>{{ t.tgl_keluar_naisha }}</td>
+                <td>{{ t.total_biaya_naisha }}</td>
+                <td>{{ t.status_pembayaran_naisha }}</td>
+                <td>{{ t.tgl_naisha }}</td>
+                <td>
+                    <a href="{{ url_for('edit_transaksi', id_transaksi_naisha=t.id_transaksi_naisha) }}"
+                        class="btn-edit">Edit</a>
+                    <a href="{{ url_for('hapus_transaksi', id_transaksi_naisha=t.id_transaksi_naisha) }}"
+                        class="btn-delete" onclick="return confirm('Hapus Data?')">Hapus</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a href="{{ url_for('tambahtransaksi') }}" class="btn">+📑 Tambah Transaksi Rawat Inap</a>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Transaksi - Rawat Inap Naisha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_koneksi.css') }}">
+</head>
+
+<body>
+
+    <div class="pertama1">
+            <h2>Edit Transaksi Rawat Inap 🏥</h2>
+            <form method="post" action="">
+                <label>ID transaksi</label>
+                <input type="text" name="id_transaksi_naisha" value="{{transaksi.id_transaksi_naisha}}" required>
+                <label>Id Rawat</label>
+                <input type="text" name="id_rawat_naisha" value="{{ transaksi.id_rawat_naisha }}" required>
+                <label>Id Pasien</label>
+                <input type="text" name="id_pasien_naisha" value="{{ transaksi.id_pasien_naisha }}" required>
+                <label>Nama Pasien</label>
+                <input type="text" name="nama_pasien_naisha" value="{{ transaksi.nama_pasien_naisha }}" required>
+                <label>Id Kamar</label>
+                <input type="text" name="id_kamar_naisha" value="{{ transaksi.id_kamar_naisha }}" required>
+                <label>Harga</label>
+                <input type="number" name="harga_naisha" value="{{ transaksi.harga_naisha }}" required>
+                <label>Tanggal Masuk</label>
+                <input type="date" name="tgl_masuk_naisha" value="{{ transaksi.tgl_masuk_naisha }}" required>
+                <label>Tanggal Keluar</label>
+                <input type="date" name="tgl_keluar_naisha" value="{{ transaksi.tgl_keluar_naisha }}" required>
+                <label>Total Biaya</label>
+                <input type="number" name="total_biaya_naisha" value="{{ transaksi.total_biaya_naisha }}" required>
+                <label>Status Pembayaran</label>
+                <select id="status_pembayaran_naisha" name="status_pembayaran_naisha" required>
+                    <option value="Terbayar" {% if transaksi.status_pembayaran_naisha=='Terbayar' %}selected{% endif %}>Terbayar</option>
+                    <option value="Belum Terbayar" {% if transaksi.status_pembayaran_naisha=='Belum Terbayar' %}selected{% endif %}>Belum Terbayar</option>
+                </select>
+                <label>Tanggal</label>
+                <input type="date" name="tgl_naisha" value="{{ transaksi.tgl_naisha }}" required>
+                <button type="submit">Update</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
